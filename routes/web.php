@@ -4,11 +4,17 @@ use App\Http\Controllers\TodoItemController;
 use App\Http\Controllers\TodoListController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+use Laravel\Fortify\Features;
 
 Route::get('/', function () {
-    return Auth::check()
-        ? redirect()->route('lists.index')
-        : redirect()->route('login');
+    if (Auth::check()) {
+        return redirect()->route('lists.index');
+    }
+
+    return Inertia::render('welcome', [
+        'canResetPassword' => Features::enabled(Features::resetPasswords()),
+    ]);
 })->name('home');
 
 Route::middleware('auth')->group(function () {

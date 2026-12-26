@@ -13,12 +13,14 @@ class TodoAppTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_are_redirected_to_login_from_home_and_lists(): void
+    public function test_guests_see_welcome_page_and_are_redirected_to_login_from_lists(): void
     {
         $list = TodoList::factory()->create();
         $item = TodoItem::factory()->for($list)->create();
 
-        $this->get('/')->assertRedirect(route('login'));
+        $this->get('/')
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('welcome'));
         $this->get('/lists')->assertRedirect(route('login'));
         $this->get(route('lists.show', $list))->assertRedirect(route('login'));
         $this->post('/lists', ['name' => 'Test'])->assertRedirect(route('login'));

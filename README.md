@@ -4,8 +4,8 @@ A clean, responsive, multi-user to-do list web application built for the Warm Up
 
 ## Live Demo & Repository
 
-- **Live URL:** URL here (e.g. `https://your-app.onrender.com` or Laravel Cloud URL)_
-- **Repository:** _Add your GitHub/GitLab repository URL here_
+- **Live URL:** https://warmup1-todoapp.laravelcloud.com
+- **Repository:** https://github.com/AkowanNathanael/atf_warmup
 
 ## Test Account (Seeded)
 
