@@ -12,13 +12,14 @@ A clean, responsive, multi-user to-do list web application built for the Warm Up
 After running migrations and seeders (locally or on your host), judges can log in right away with:
 
 - **Email:** `danyonathaniel7@gmail.com`
-- **Password:** `Password`
+- **Password:** `password`
 
 The demo account comes pre-populated with two lists (**Product Launch** and **Weekly Errands**) containing a mix of open, completed, due-today, and overdue items.
 
 ## Features Implemented
 
 ### Core Requirements
+
 - **Authentication:** Sign up, log in, and log out with email and password. Sessions persist across page refreshes. Signed-out visitors are redirected to `/login` and cannot reach any list or item endpoints.
 - **Validation & Errors:** Inline error messages for empty fields, duplicate accounts, and invalid login credentials.
 - **Lists:** Create, rename, and delete lists (with a confirmation dialog). Sidebar shows each list's open item count.
@@ -26,6 +27,7 @@ The demo account comes pre-populated with two lists (**Product Launch** and **We
 - **Server-Side Persistence & Isolation:** All lists and items are stored in the server database and scoped strictly to the authenticated user via Laravel Policies (`TodoListPolicy`, `TodoItemPolicy`). Accessing or modifying another user's list or item returns `403 Forbidden`.
 
 ### Stretch Goals Included
+
 - **Due dates** on items with **Overdue** and **Due today** badges
 - **Filtering** by **All**, **Open**, and **Done**, plus a **Clear completed** action
 - **Dark mode** support (via existing appearance settings and system theme tokens)
@@ -50,6 +52,7 @@ The demo account comes pre-populated with two lists (**Product Launch** and **We
 ## Run Locally
 
 ### Prerequisites
+
 - PHP >= 8.3 (with SQLite, mbstring, openssl, pdo_sqlite extensions)
 - Composer
 - Node.js >= 20 and npm
@@ -91,15 +94,15 @@ composer ci:check
 1. Push this repository to GitHub/GitLab.
 2. Connect the repo to your host (e.g., Laravel Cloud, Railway, Render, or Fly.io).
 3. Configure environment variables:
-   - `APP_ENV=production`
-   - `APP_DEBUG=false`
-   - `APP_KEY=` (generated with `php artisan key:generate --show`)
-   - `APP_URL=https://your-live-domain`
-   - Database credentials (`DB_CONNECTION=pgsql` / `mysql` recommended for persistence across redeploys)
+    - `APP_ENV=production`
+    - `APP_DEBUG=false`
+    - `APP_KEY=` (generated with `php artisan key:generate --show`)
+    - `APP_URL=https://your-live-domain`
+    - Database credentials (`DB_CONNECTION=pgsql` / `mysql` recommended for persistence across redeploys)
 4. Run build & release commands:
-   - `composer install --no-dev --optimize-autoloader`
-   - `npm ci && npm run build`
-   - `php artisan migrate --force && php artisan db:seed --force`
+    - `composer install --no-dev --optimize-autoloader`
+    - `npm ci && npm run build`
+    - `php artisan migrate --force && php artisan db:seed --force`
 5. Verify the live HTTPS URL, test signing up a new user, and confirm the seeded demo account works.
 
 ## Known Issues
