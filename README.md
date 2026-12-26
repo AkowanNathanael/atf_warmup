@@ -4,15 +4,15 @@ A clean, responsive, multi-user to-do list web application built for the Warm Up
 
 ## Live Demo & Repository
 
-- **Live URL:** https://warmup1-todoapp.laravelcloud.com
+- **Live URL:** (https://atf-warmup.onrender.com/)
 - **Repository:** https://github.com/AkowanNathanael/atf_warmup
 
 ## Test Account (Seeded)
 
 After running migrations and seeders (locally or on your host), judges can log in right away with:
 
-- **Email:** `demo@example.com`
-- **Password:** `Password123!`
+- **Email:** `danyonathaniel7@gmail.com`
+- **Password:** `Password`
 
 The demo account comes pre-populated with two lists (**Product Launch** and **Weekly Errands**) containing a mix of open, completed, due-today, and overdue items.
 
@@ -34,7 +34,7 @@ The demo account comes pre-populated with two lists (**Product Launch** and **We
 
 ## Tech Stack & Hosting
 
-- **Backend:** PHP 8.3+, Laravel 13, Laravel Fortify (session auth & bcrypt/argon2 password hashing), Laravel Policies
+- **Backend:** PHP 8.5+, Laravel 13, Laravel Fortify (session auth & bcrypt/argon2 password hashing), Laravel Policies
 - **Frontend:** React 19, Inertia.js v3, TypeScript, Tailwind CSS v4, Radix UI / shadcn components, Lucide icons
 - **Database:** SQLite (default for local dev; swap `DB_CONNECTION` to PostgreSQL/MySQL for persistent production hosting)
 - **Hosting:** Any HTTPS PHP host (recommended: **Laravel Cloud**, **Render**, **Railway**, or **Fly.io**)
